@@ -132,12 +132,15 @@ const DRAWN = {                                                   // l = line, k
   laptop: '<svg viewBox="0 0 160 100"><path d="M8 6H152V62H8Z" class="l"/><path d="M70 22L94 34L70 46Z" class="c"/><path d="M8 78H152M8 92H152" class="l"/><path d="M20 78H64" class="k"/><path d="M52 92H124" pathLength="1" class="k go"/></svg>',
   phone: '<svg viewBox="0 0 90 160"><path d="M32 4H58" class="l"/><circle cx="42" cy="70" r="24" class="f"/><path d="M35 57L56 70L35 83Z" class="c"/><path d="M80 92c-4-5-10 0-5 5l5 5 5-5c5-5-1-10-5-5" class="c mv"/><path d="M75 116H85M75 122H85" class="l"/><path d="M4 128H52M4 140H36" class="k"/><path d="M4 156H86" class="l"/><path d="M4 156H86" pathLength="1" class="k go"/></svg>'
 };
-const morph = $('#morph'), yinfo = $('#yinfo'), ytl = $('#ytl'), yr = $('#yr'), Y0 = 2016.5, Y1 = 2027;
+const morph = $('#morph'), yinfo = $('#yinfo'), ytl = $('#ytl'), yr = $('#yr');
 morph.innerHTML = JOBS.map(j => `<div class="ly">${DRAWN[j.shape]}</div>`).join('');
 yinfo.innerHTML = JOBS.map(j => `<article><p class="made">${j.made}</p><p class="ro">${j.role}</p><p>${j.full || j.co}, ${j.when}</p></article>`).join('');
-const px = y => (y - Y0) / (Y1 - Y0) * 100;
-ytl.innerHTML = `<div class="ax">${[...Array(11)].map((_, i) => `<span style="left:${px(2017 + i - .5) - 0}%">${2016 + i}</span>`).join('')}</div>` + JOBS.map(j => `<div class="tr"><i style="left:${px(j.from)}%;width:${px(j.to) - px(j.from)}%"></i><span style="${px(j.from) > 50 ? `right:${100 - px(j.from)}%;padding-right:10px` : `left:${px(j.to)}%;padding-left:10px`}">${j.co}</span></div>`).join('') + '<b class="hd2"></b>';
-const lys = $$('.ly', morph), arts = $$('article', yinfo), trs = $$('.tr', ytl), head2 = $('.hd2', ytl);
+const MON = 'JanFebMarAprMayJunJulAugSepOctNovDec', mon = t => { const [m, y] = t.split(' '); return y * 12 + MON.indexOf(m) / 3; };
+const spent = w => { const [a, b] = w.split(' – '); if (b === 'Present') return 'Current job'; const n = mon(b) - mon(a) + 1, y = Math.floor(n / 12), m = n % 12; return [y && `${y} year${y > 1 ? 's' : ''}`, m && `${m} month${m > 1 ? 's' : ''}`].filter(Boolean).join(' '); };
+const span = w => { const [a, b] = w.split(' – ').map(t => t.split(' ').pop()); return b === 'Present' ? `<b>${a}</b><em> – now</em>` : a === b ? `<b>${a}</b>` : `<b>${a}</b><em> – ${b}</em>`; };
+ytl.innerHTML = '<div class="ln0"><i></i></div>' + JOBS.map((j, k) => `<button type="button" data-k="${k}" aria-label="${j.full || j.co}, ${j.when}"><u></u><span class="sy">${span(j.when)}</span><span class="sc0">${j.co}</span><span class="sd">${spent(j.when)}</span></button>`).join('');
+const lys = $$('.ly', morph), arts = $$('article', yinfo), stops = $$('button', ytl), run = $('.ln0 i', ytl);
+ytl.onclick = e => { const t = e.target.closest('button'); if (t) scrollTo({ top: years.offsetTop + (years.offsetHeight - innerHeight) * ((+t.dataset.k + .4) / JOBS.length / 1.04), behavior: calm ? 'auto' : 'smooth' }); };
 const career = (p, now) => {
   const n = JOBS.length, u = clamp(p * 1.04, 0, 1) * n, i = Math.min(n - 1, Math.floor(u)), f = clamp(u - i), J = JOBS[i], N = JOBS[Math.min(n - 1, i + 1)];
   const go = i < n - 1 ? inOut(clamp((f - .78) / .22)) : 0, year = lerp(lerp(J.from, J.to, clamp(f / .78)), N.from, go), a = SHAPES[J.shape], b = SHAPES[N.shape], S = a.map((v, k) => lerp(v, b[k], go));
@@ -145,8 +148,8 @@ const career = (p, now) => {
   morph.style.width = `${S[0]}%`; morph.style.height = `${S[1]}%`; morph.style.borderRadius = `${S[2] * .22}em`; morph.style.transform = `translate(-50%,-50%) translateY(${float.toFixed(2)}%) rotate(${(S[3] + sq * 14).toFixed(2)}deg) scale(${1 - sq * .16},${1 + sq * .05})`;
   lys.forEach((l, k) => { const v = k === i ? 1 - clamp(go * 2.2) : k === i + 1 ? clamp(go * 2.2 - 1.2) : 0; l.style.opacity = v; });
   arts.forEach((x, k) => { const on = k === act, q = on ? (k === i ? 1 - clamp(go * 2) : clamp(go * 2 - 1)) : 0, m = $('.made', x); x.style.opacity = q; x.style.visibility = q ? 'visible' : 'hidden'; m.style.fontStretch = `${lerp(62, 104, out(q)).toFixed(1)}%`; x.style.transform = `translateY(${((1 - q) * (k === i ? -24 : 24)).toFixed(1)}px)`; });
-  trs.forEach((t, k) => { t.classList.toggle('on', k === act); $('i', t).style.setProperty('--f', clamp((year - JOBS[k].from) / (JOBS[k].to - JOBS[k].from))); });
-  head2.style.left = `${px(year)}%`; yr.textContent = Math.min(2026, Math.floor(year));
+  stops.forEach((t, k) => { t.classList.toggle('on', k === act); t.classList.toggle('past', k < act); });
+  run.style.transform = `scaleX(${((i + (i < n - 1 ? clamp(f / .89) : clamp(f / .6))) / n).toFixed(4)})`; yr.textContent = Math.min(2026, Math.floor(year));
 };
 
 /* ---------- Curve playground ---------- */

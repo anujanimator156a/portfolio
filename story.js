@@ -44,7 +44,7 @@ const Story = (() => {
         ${ECHO.map(([n, col]) => [-1, 1].map(d => `<g class="ec" data-d="${d * n}"><use href="#me" fill="${col}" style="--s:${d * 3}px;animation-delay:${-n * .55}s"/></g>`).join('')).join('')}
         <path class="fill" d="${OUTLINE}Z"/><g class="pts"></g><path class="ln" pathLength="1" d="${OUTLINE}"/></svg>
       <div class="ph"></div><i class="sc"></i>
-      <p class="role"><span>Senior</span> <span>visual</span> <span>designer</span><br><span>Motion</span> <span>graphics</span> <span>designer</span><u></u></p>
+      <p class="role"><span>Senior</span> <span>visual</span> <span>designer</span><br><span>Motion</span> <span>graphics</span> <span>designer</span><br><span>Video</span> <span>editor</span><u></u></p>
     </div>
     ${MAKE.map(([w, ids, bg, fg]) => `<div class="pl mk" style="background:${bg};color:${fg}"><div class="mkt"><p class="imk">I make</p><p class="mw">${w}</p></div><div class="mcs n${ids.length}">${ids.map(id => { const own = id.startsWith('intro-'); return `<div class="mc ${own || FILMS[id].ar ? 'land' : ''}"><video muted loop playsinline preload="auto" poster="work/${id}.jpg" src="work/${id}${own ? '' : '-loop'}.mp4" ${own ? '' : `style="${zoom(id)}"`}></video></div>`; }).join('')}</div></div>`).join('')}
     <div class="pl" id="sHow"><i class="gridl"></i><p class="hh">How I make it</p>
@@ -96,7 +96,7 @@ const Story = (() => {
       const i1 = out(seg(t, 1.25, 1.95)); op(im, seg(t, 1.25, 1.45)); wd(im, lerp(62, 112, i1)); im.style.transform = `translateX(${(1 - i1) * -8}vw)`;
       const i2 = out(seg(t, 2.6, 3.2)); op(yrs, i2); yrs.style.transform = `translateY(${(1 - i2) * 30}px)`;
       roles.forEach(r => { [...r.children].filter(c => c.tagName !== 'BR').forEach((s, k) => {
-        if (s.tagName === 'U') { s.style.transform = `scale(${pop(seg(t, 2.95, 3.3))})`; return; }
+        if (s.tagName === 'U') { s.style.transform = `scale(${pop(seg(t, 3.05, 3.4))})`; return; }
         const r1 = out(seg(t, 1.95 + k * .08, 2.65 + k * .08)); s.style.transform = `translateY(${(1 - r1) * 60}%)`; s.style.opacity = seg(t, 1.95 + k * .08, 2.1 + k * .08); wd(s, lerp(62, small ? 100 : 108, r1)); }); });
       if (T < WHAT - .1) from2 = mid(dots2[0]);
     }

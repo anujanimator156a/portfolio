@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Anuj Gupta portfolio</title><meta name="robots" content="noindex">
+<meta name="claude:search" content="Job portfolio of Anuj Gupta, senior visual designer and motion graphics designer. An intro film plays as you scroll, then each skill with its own work, design principles, a career timeline with one project per company, and the full resume.">
+<meta name="description" content="Anuj Gupta, senior visual designer and motion graphics designer with 8+ years in reels, motion graphics, 2D animation, explainers and branding. Portfolio and resume.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1a0510">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<link rel="stylesheet" href="style.css?v=1227i">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Anuj Gupta portfolio">
+<meta property="og:description" content="Anuj Gupta, senior visual designer and motion graphics designer with 8+ years in reels, motion graphics, 2D animation, explainers and branding. Portfolio and resume.">
+<meta property="og:url" content="https://anujanimator156a.github.io/portfolio/">
+<meta property="og:image" content="https://anujanimator156a.github.io/portfolio/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<a class="skip" href="#services">Skip to services</a>
+
+<header class="nav">
+  <a href="#top">Anuj Gupta</a>
+  <nav aria-label="Main">
+    <a href="#services">Services</a><a href="#curve">Principles</a><a href="#years">Experience</a><a href="#about">About</a><a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+  <!-- Opening film (story.js), then the 3D ribbon of reels (hero.js). Both follow the scroll. -->
+  <section class="film" id="film" aria-label="Opening film">
+    <div class="stage">
+      <canvas id="hero" aria-hidden="true"></canvas>
+      <div class="cap-name" id="title">
+        <h1><span>Check out</span> <span>my portfolio</span></h1>
+        <div class="cta"><a class="btn" href="#services">See my work</a><a class="btn ghost" href="#contact">Contact me</a></div>
+      </div>
+      <div id="story" aria-hidden="true"></div>
+      <p id="cue" aria-hidden="true">Scroll to play<svg viewBox="0 0 16 20"><path d="M8 1v17M1.5 11.5L8 18l6.5-6.5"/></svg></p>
+      <div class="hud">
+        <output id="tc" aria-hidden="true">00:00:00</output>
+        <svg id="track" aria-hidden="true"><path id="tpath"/><path id="tdone"/><g id="tkeys"></g><rect id="thead" x="-7" y="-7" width="14" height="14"/></svg>
+        <button id="skip" type="button">Skip intro</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="work" id="services" aria-label="Services">
+    <div class="stage" id="room"></div>
+  </section>
+
+  <section class="curve" id="curve">
+    <div class="curve-in">
+      <div class="curve-text">
+        <p class="who">Timing</p>
+        <h2>Pull the curve.</h2>
+        <p>Every move I animate starts here, in the graph editor. Drag the two round handles and watch the phone pick up weight.</p>
+        <div class="presets" id="presets" role="group" aria-label="Curve presets"></div>
+      </div>
+      <svg id="graph" class="gr" viewBox="0 0 400 400" role="group" aria-label="Easing curve with two draggable handles">
+        <g class="grid"><path d="M50 50H350M50 125H350M50 200H350M50 275H350M50 350H350M50 50V350M125 50V350M200 50V350M275 50V350M350 50V350"/></g>
+        <path class="arm" id="arm1"/><path class="arm" id="arm2"/>
+        <path class="ease" id="ease"/>
+        <rect class="key" x="42" y="342" width="16" height="16" transform="rotate(45 50 350)"/>
+        <rect class="key" x="342" y="42" width="16" height="16" transform="rotate(45 350 50)"/>
+        <circle class="dot" id="dot" r="6"/>
+        <g class="h" id="h1" tabindex="0" role="slider" aria-label="First handle" aria-valuemin="0" aria-valuemax="100"><circle r="26"/><circle r="11"/></g>
+        <g class="h" id="h2" tabindex="0" role="slider" aria-label="Second handle" aria-valuemin="0" aria-valuemax="100"><circle r="26"/><circle r="11"/></g>
+      </svg>
+    </div>
+    <div class="lane" id="lane" aria-hidden="true"></div>
+  </section>
+
+  <!-- Design principles (principles.js): one poster, fixed step by step -->
+  <section class="prin" id="principles" aria-label="Design principles">
+    <div class="stage"><div class="curve-in">
+      <div class="curve-text"><div class="pwords"></div><div class="presets" role="group" aria-label="Design principles"></div></div>
+      <svg class="gr" viewBox="0 0 400 470" role="group" aria-label="A small travel poster that improves with each principle"></svg>
+    </div></div>
+  </section>
+
+  <section class="years" id="years" aria-label="Eight years of work">
+    <div class="stage">
+      <div class="yt"><h2>8 years in motion</h2><output id="yr" aria-hidden="true">2016</output></div>
+      <div class="ymid">
+        <div class="yinfo" id="yinfo"></div>
+        <div class="ybox" aria-hidden="true"><div id="morph"></div></div>
+      </div>
+      <div class="ytl" id="ytl" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="hd"><h2>About me</h2>
+      <div class="lead"><p>Senior visual designer, motion graphics designer and animator with 8+ years of experience across motion graphics, branding, A+ Content, packaging, animation and video production.</p>
+        <a class="btn" href="anuj-gupta-resume.pdf" download>Download resume</a></div>
+      <div class="me"><svg viewBox="0 0 700 670" aria-hidden="true"><defs><linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#edb878"/><stop offset=".6" stop-color="#b8485a"/><stop offset="1" stop-color="#4b0f28"/></linearGradient></defs><circle class="sun" cx="350" cy="250" r="208"/><circle pathLength="1" cx="350" cy="250" r="252" opacity="0.9" style="--d:0.2s"/><g style="--t:46s"><rect x="-6" y="-6" width="12" height="12" transform="rotate(200 350 250) translate(602 250) rotate(45)"/></g><circle pathLength="1" cx="350" cy="250" r="304" opacity="0.55" style="--d:0.35s"/><g style="--t:70s"><rect x="-6" y="-6" width="12" height="12" transform="rotate(330 350 250) translate(654 250) rotate(45)"/><rect x="-6" y="-6" width="12" height="12" transform="rotate(150 350 250) translate(654 250) rotate(45)"/></g><circle pathLength="1" cx="350" cy="250" r="360" opacity="0.32" style="--d:0.5s"/><g style="--t:95s"><rect x="-6" y="-6" width="12" height="12" transform="rotate(215 350 250) translate(710 250) rotate(45)"/></g><circle pathLength="1" cx="350" cy="250" r="420" opacity="0.18" style="--d:0.65s"/><g style="--t:130s"><rect x="-6" y="-6" width="12" height="12" transform="rotate(320 350 250) translate(770 250) rotate(45)"/></g></svg><img src="img/anuj4.webp?b" width="1050" height="1005" alt="Anuj Gupta, smiling, in glasses and a black shirt" loading="lazy"></div></div>
+    <div class="cv">
+      <h3>Profile</h3>
+      <div><p>My work covers brand identities, social campaigns, product visuals and explainer videos, for brands including Federal Bank, LIC, Maybelline New York, Dynamics Square, Klofer, Border Education, Stone Centre, Bivocal Birds and Tek Inspiration.</p>
+        <p>I have led a creative team, delivered for international clients, and I work with marketing teams every day. I take a film from script and storyboard to design, animation, edit and sound.</p></div>
+      <h3>Experience</h3>
+      <div id="jobs"></div>
+      <h3>Achievements</h3>
+      <ul class="ach"><li>Employee of the Month for creative performance and timely project delivery.</li><li>Helped reach 10K+ LinkedIn followers through branded creatives and visual content.</li><li>Recognised for high-quality creative solutions for international clients.</li><li>Managed multiple projects at once while maintaining quality and meeting deadlines.</li></ul>
+      <h3>Education</h3>
+      <dl class="tools"><div><dt>B.Sc., 2020</dt><dd>Swami Vivekanand Subharti University</dd></div><div><dt>Class 12, 2014</dt><dd>Sant S.R. Inter College</dd></div><div><dt>Class 10, 2011</dt><dd>J.M.P. School</dd></div></dl>
+      <h3>Languages</h3>
+      <div><p>English and Hindi</p></div>
+      <h3>Tools</h3>
+      <dl class="tools"><div><dt>Motion and video</dt><dd>After Effects, Premiere Pro, Cinema 4D, Blender, Adobe Animate, Moho</dd></div><div><dt>Design</dt><dd>Illustrator, Photoshop, Figma, Adobe XD, Canva, AutoCAD</dd></div><div><dt>AI video</dt><dd>Runway Gen-4, Google Veo, Google Flow, Kling, Seedance, Higgsfield</dd></div><div><dt>AI image and text</dt><dd>Claude, ChatGPT, Adobe Firefly, Google Gemini, Copilot</dd></div></dl>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <h2 id="big"><span>Let’s work</span> <span>together.</span></h2>
+    <div class="ways">
+      <p>Hiring a visual or motion graphics designer? Call, message or email me about the role. I’m based in Agra, Uttar Pradesh, India.</p>
+      <a class="btn" href="https://wa.me/919760177173">WhatsApp me</a>
+      <ul>
+        <li><a href="tel:+919760177173">+91 97601 77173</a></li>
+        <li><a href="mailto:aaaanuj198@gmail.com">aaaanuj198@gmail.com</a></li>
+        <li><a href="anuj-gupta-resume.pdf" download>Download resume</a></li>
+        <li><a href="https://www.behance.net/gallery/252406949/Motion-Graphics">Behance</a></li>
+      </ul>
+    </div>
+    <footer><span>© 2026 Anuj Gupta</span><span>All films belong to their owners.</span><a href="#top">Back to top</a></footer>
+  </section>
+</main>
+
+<dialog id="player" aria-label="Film player">
+  <video id="pv" controls playsinline></video>
+  <img id="pi" alt="" hidden>
+  <p id="pn"></p>
+  <button id="px" type="button">Close</button>
+</dialog>
+
+<script src="data.js?v=1227i"></script>
+<script src="hero.js?v=1227i"></script>
+<script src="story.js?v=1227i"></script>
+<script src="principles.js?v=1227i"></script>
+<script src="main.js?v=1227i"></script>
+</body>
+</html>
